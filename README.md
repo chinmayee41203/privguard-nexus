@@ -19,7 +19,7 @@ It combines a fast rule engine with an LLM reviewer: the rules catch known patte
 - **Severity filter:** `min-severity` hides low-priority comments; scores still count everything.
 - **Graceful fallback:** if the LLM is down or rate-limited, PrivGuard keeps the rule results and still posts a review.
 - **Strict mode:** optionally fail the PR check when the decision isn't "Safe to Merge".
-- **Works with any OpenAI-compatible API:** Google Gemini (free tier), OpenAI, Groq, OpenRouter, or a local Ollama for the CLI.
+- **Works with any OpenAI-compatible API:** Groq (free tier, the default), Google Gemini, OpenAI, OpenRouter, or a local Ollama for the CLI.
 
 ---
 
@@ -63,7 +63,7 @@ If the LLM can't be reached after retries (5 s, 20 s, 45 s), that chunk keeps it
 **1. Add your LLM key as a repository secret**
 
 *Settings → Secrets and variables → Actions → New repository secret*, named `LLM_API_KEY`.
-A free Google Gemini key from [Google AI Studio](https://aistudio.google.com/apikey) works.
+A free Groq key from the [Groq Console](https://console.groq.com/keys) works.
 
 **2. Add the workflow** at `.github/workflows/privguard.yml`:
 
@@ -91,9 +91,9 @@ jobs:
         uses: chinmayee41203/privguard-nexus@v1
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          llm-api-url: 'https://generativelanguage.googleapis.com/v1beta/openai'
+          llm-api-url: 'https://api.groq.com/openai/v1'
           llm-api-key: ${{ secrets.LLM_API_KEY }}
-          llm-model: 'gemini-2.5-flash'
+          llm-model: 'llama-3.3-70b-versatile'
           min-severity: 'MEDIUM'
           strict-mode: 'true'
 ```
@@ -107,7 +107,7 @@ Open a pull request (or push to `main`) and PrivGuard reviews it within a minute
 | `github-token` | Yes | | Use `${{ secrets.GITHUB_TOKEN }}` |
 | `llm-api-url` | No | `''` | Base URL of an OpenAI-compatible API. Leave empty for rules only. |
 | `llm-api-key` | No | `''` | API key for the LLM provider |
-| `llm-model` | No | `llama3:8b` | Model name, e.g. `gemini-2.5-flash` |
+| `llm-model` | No | `llama3:8b` | Model name, e.g. `llama-3.3-70b-versatile` |
 | `min-severity` | No | `LOW` | Lowest severity that gets an inline comment: `LOW`, `MEDIUM`, `HIGH` or `CRITICAL`. Scores still count everything. |
 | `max-chunk-chars` | No | `12000` | Maximum size of each diff chunk sent to the LLM |
 | `ignore-paths` | No | `''` | Extra paths to skip, as globs separated by commas or new lines (e.g. `docs/**, *.md`). Generated files are always skipped. |
@@ -126,9 +126,9 @@ Open a pull request (or push to `main`) and PrivGuard reviews it within a minute
 
 | Provider | `llm-api-url` | Example `llm-model` |
 |---|---|---|
+| Groq (default) | `https://api.groq.com/openai/v1` | `llama-3.3-70b-versatile` |
 | Google Gemini | `https://generativelanguage.googleapis.com/v1beta/openai` | `gemini-2.5-flash` |
 | OpenAI | `https://api.openai.com` | `gpt-4o-mini` |
-| Groq | `https://api.groq.com/openai` | `llama-3.3-70b-versatile` |
 | OpenRouter | `https://openrouter.ai/api` | any listed model |
 
 ---

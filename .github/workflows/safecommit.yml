@@ -21,16 +21,16 @@ jobs:
         uses: actions/checkout@v5
 
       # LLM reasoning runs only when the LLM_API_KEY secret is set.
-      # Defaults to Google Gemini's OpenAI-compatible API; override with the
+      # Defaults to Groq (Llama 3.3 70B) via its OpenAI-compatible API; override with the
       # LLM_API_URL / LLM_MODEL repository variables to use another provider.
       - name: Run PrivGuard Nexus
         id: nexus
         uses: ./
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          llm-api-url:  ${{ secrets.LLM_API_KEY != '' && (vars.LLM_API_URL || 'https://generativelanguage.googleapis.com/v1beta/openai') || '' }}
+          llm-api-url:  ${{ secrets.LLM_API_KEY != '' && (vars.LLM_API_URL || 'https://api.groq.com/openai/v1') || '' }}
           llm-api-key:  ${{ secrets.LLM_API_KEY }}
-          llm-model:    ${{ vars.LLM_MODEL || 'gemini-2.5-flash' }}
+          llm-model:    ${{ vars.LLM_MODEL || 'llama-3.3-70b-versatile' }}
           strict-mode:  'true'
           min-severity: 'MEDIUM'
           # Optional: send each review to the live dashboard

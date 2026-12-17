@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 
 const REPO_URL = "https://github.com/chinmayee41203/privguard-nexus";
-const GEMINI_KEY_URL = "https://aistudio.google.com/apikey";
+const GROQ_KEY_URL = "https://console.groq.com/keys";
 
 /** Accepts "owner/repo", "github.com/owner/repo" or a full GitHub URL (with or without .git / extra path). */
 export function parseRepo(input: string): { owner: string; repo: string } | null {
@@ -39,9 +39,9 @@ export function buildWorkflow(branch: string, pushMode: boolean): string {
     "      - uses: chinmayee41203/privguard-nexus@v1",
     "        with:",
     "          github-token: ${{ secrets.GITHUB_TOKEN }}",
-    "          llm-api-url: 'https://generativelanguage.googleapis.com/v1beta/openai'",
+    "          llm-api-url: 'https://api.groq.com/openai/v1'",
     "          llm-api-key: ${{ secrets.LLM_API_KEY }}",
-    "          llm-model: 'gemini-2.5-flash'",
+    "          llm-model: 'llama-3.3-70b-versatile'",
     "          min-severity: 'MEDIUM'",
     "          strict-mode: 'true'",
     "",
@@ -164,9 +164,9 @@ export function InstallPanel({ onClose }: { onClose?: () => void }) {
         <li className={step}>
           <span className={num}>1</span>
           <div className="space-y-2 min-w-0">
-            <p className="text-sm text-gray-200">Get a free Gemini API key</p>
-            <a href={GEMINI_KEY_URL} target="_blank" rel="noreferrer" className={btn(true)}>
-              Open Google AI Studio ↗
+            <p className="text-sm text-gray-200">Get a free Groq API key</p>
+            <a href={GROQ_KEY_URL} target="_blank" rel="noreferrer" className={btn(true)}>
+              Open Groq Console ↗
             </a>
           </div>
         </li>

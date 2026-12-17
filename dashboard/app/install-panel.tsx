@@ -138,16 +138,27 @@ export function InstallPanel({ onClose }: { onClose?: () => void }) {
         </label>
       </div>
 
-      <label className="flex items-center gap-2 text-xs text-gray-300 w-fit cursor-pointer">
-        <input
-          id="install-push"
-          type="checkbox"
-          checked={pushMode}
-          onChange={(e) => setPushMode(e.target.checked)}
-          className="accent-indigo-500"
-        />
-        Also review direct pushes to {branch.trim() || "main"} (push mode)
-      </label>
+      <div className="space-y-1">
+        <label className="flex items-center gap-2 text-xs text-gray-300 w-fit cursor-pointer">
+          <input
+            id="install-push"
+            type="checkbox"
+            checked={pushMode}
+            onChange={(e) => setPushMode(e.target.checked)}
+            aria-describedby="install-push-note"
+            className="accent-indigo-500"
+          />
+          Also review direct pushes to {branch.trim() || "main"} (push mode)
+        </label>
+        <p
+          id="install-push-note"
+          className={`text-xs pl-6 ${pushMode ? "text-amber-300/80" : "text-gray-500"}`}
+        >
+          {pushMode
+            ? "Heads up: push mode gives the workflow write access to your repo's contents (contents: write). It needs this only to post the review as a comment on your commit. Untick it to keep the workflow read-only."
+            : "The workflow only reads your code (contents: read) and comments on pull requests."}
+        </p>
+      </div>
 
       <ol className="space-y-4">
         <li className={step}>

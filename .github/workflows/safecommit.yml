@@ -21,7 +21,7 @@ jobs:
         uses: actions/checkout@v5
 
       # LLM reasoning runs only when the LLM_API_KEY secret is set.
-      # Defaults to Groq (Llama 3.3 70B) via its OpenAI-compatible API; override with the
+      # Defaults to Groq (GPT-OSS 120B) via its OpenAI-compatible API; override with the
       # LLM_API_URL / LLM_MODEL repository variables to use another provider.
       - name: Run PrivGuard Nexus
         id: nexus
@@ -30,9 +30,10 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           llm-api-url:  ${{ secrets.LLM_API_KEY != '' && (vars.LLM_API_URL || 'https://api.groq.com/openai/v1') || '' }}
           llm-api-key:  ${{ secrets.LLM_API_KEY }}
-          llm-model:    ${{ vars.LLM_MODEL || 'llama-3.3-70b-versatile' }}
+          llm-model:    ${{ vars.LLM_MODEL || 'openai/gpt-oss-120b' }}
           strict-mode:  'true'
           min-severity: 'MEDIUM'
+          max-chunk-chars: '6000'   # keeps each request under Groq's free 8K tokens/minute
           # Optional: send each review to the live dashboard
           dashboard-url:   ${{ vars.DASHBOARD_URL }}
           dashboard-token: ${{ secrets.DASHBOARD_TOKEN }}

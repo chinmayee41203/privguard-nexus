@@ -41,8 +41,9 @@ export function buildWorkflow(branch: string, pushMode: boolean): string {
     "          github-token: ${{ secrets.GITHUB_TOKEN }}",
     "          llm-api-url: 'https://api.groq.com/openai/v1'",
     "          llm-api-key: ${{ secrets.LLM_API_KEY }}",
-    "          llm-model: 'llama-3.3-70b-versatile'",
+    "          llm-model: 'openai/gpt-oss-120b'",
     "          min-severity: 'MEDIUM'",
+    "          max-chunk-chars: '6000'",
     "          strict-mode: 'true'",
     "",
   ].join("\n");

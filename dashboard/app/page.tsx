@@ -451,7 +451,7 @@ export default function Dashboard() {
               </h2>
               <p className="text-sm text-gray-400 max-w-3xl leading-relaxed">
                 It runs as a GitHub Action. Each pull request or push is scanned by fixed rules and then by an AI
-                reviewer (Llama 3.3 on Groq). It comments on the exact lines, gives a risk score, and says merge or block.
+                reviewer (GPT-OSS 120B on Groq). It comments on the exact lines, gives a risk score, and says merge or block.
               </p>
               <ul className="grid gap-2 sm:grid-cols-3 pt-1">
                 {[

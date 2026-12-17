@@ -93,8 +93,9 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           llm-api-url: 'https://api.groq.com/openai/v1'
           llm-api-key: ${{ secrets.LLM_API_KEY }}
-          llm-model: 'llama-3.3-70b-versatile'
+          llm-model: 'openai/gpt-oss-120b'
           min-severity: 'MEDIUM'
+          max-chunk-chars: '6000' # fits Groq's free-plan tokens per minute
           strict-mode: 'true'
 ```
 
@@ -107,7 +108,7 @@ Open a pull request (or push to `main`) and PrivGuard reviews it within a minute
 | `github-token` | Yes | | Use `${{ secrets.GITHUB_TOKEN }}` |
 | `llm-api-url` | No | `''` | Base URL of an OpenAI-compatible API. Leave empty for rules only. |
 | `llm-api-key` | No | `''` | API key for the LLM provider |
-| `llm-model` | No | `llama3:8b` | Model name, e.g. `llama-3.3-70b-versatile` |
+| `llm-model` | No | `llama3:8b` | Model name, e.g. `openai/gpt-oss-120b` |
 | `min-severity` | No | `LOW` | Lowest severity that gets an inline comment: `LOW`, `MEDIUM`, `HIGH` or `CRITICAL`. Scores still count everything. |
 | `max-chunk-chars` | No | `12000` | Maximum size of each diff chunk sent to the LLM |
 | `ignore-paths` | No | `''` | Extra paths to skip, as globs separated by commas or new lines (e.g. `docs/**, *.md`). Generated files are always skipped. |
@@ -126,7 +127,7 @@ Open a pull request (or push to `main`) and PrivGuard reviews it within a minute
 
 | Provider | `llm-api-url` | Example `llm-model` |
 |---|---|---|
-| Groq (default) | `https://api.groq.com/openai/v1` | `llama-3.3-70b-versatile` |
+| Groq (default) | `https://api.groq.com/openai/v1` | `openai/gpt-oss-120b` |
 | Google Gemini | `https://generativelanguage.googleapis.com/v1beta/openai` | `gemini-2.5-flash` |
 | OpenAI | `https://api.openai.com` | `gpt-4o-mini` |
 | OpenRouter | `https://openrouter.ai/api` | any listed model |
